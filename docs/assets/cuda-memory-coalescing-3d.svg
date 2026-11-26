@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="100%" height="100%" role="img" aria-label="VectorSweep 3D Isometric SoA Memory Coalescing and Dispatch Architecture">
+  <defs>
+    <linearGradient id="vsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="55%" stop-color="#0b1326" />
+      <stop offset="100%" stop-color="#070a18" />
+    </linearGradient>
+    <pattern id="vsGrid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 52 15 L 26 30 L 0 15 Z" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.55" />
+    </pattern>
+    <style>
+      @keyframes vsRise { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes vsSink { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+      @keyframes vsBeam { to { stroke-dashoffset: -40; } }
+      .vs-a { animation: vsRise 4.2s ease-in-out infinite; }
+      .vs-b { animation: vsSink 4.8s ease-in-out infinite; }
+      .vs-beam { stroke-dasharray: 8 5; animation: vsBeam 1.4s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="430" rx="18" fill="url(#vsBg)" />
+  <rect width="1200" height="430" rx="18" fill="url(#vsGrid)" />
+  <rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5" />
+
+  <text x="44" y="42" fill="#84cc16" font-family="Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">STRUCTURE-OF-ARRAYS (SoA) · ZERO-GIL SIMD · 28-DIGIT DECIMAL</text>
+  <text x="44" y="72" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800">3D Memory Layout &amp; 3-Tier Parallel Dispatch Internals</text>
+
+  <!-- Dataflow wires -->
+  <path d="M 332,235 L 392,235 M 782,235 L 842,235" fill="none" stroke="#38bdf8" stroke-width="2.5" class="vs-beam" />
+
+  <!-- Stage 1: Decimal-28 Host Grid -->
+  <g transform="translate(44, 112)">
+    <g class="vs-a">
+      <rect x="0" y="0" width="288" height="270" rx="14" fill="#0f172a" stroke="#84cc16" stroke-opacity="0.7" />
+      <g transform="translate(144, 66)">
+        <polygon points="0,-28 46,-4 0,20 -46,-4" fill="#a3e635" />
+        <polygon points="-46,-4 0,20 0,46 -46,22" fill="#4d7c0f" />
+        <polygon points="46,-4 0,20 0,46 46,22" fill="#3f6212" />
+        <text x="0" y="-1" text-anchor="middle" fill="#1a2e05" font-family="Consolas, monospace" font-size="10" font-weight="800">DEC-28 GRID</text>
+      </g>
+      <text x="144" y="140" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15" font-weight="800">Decimal-28 Exact Parameter Grid</text>
+      <text x="20" y="168" fill="#bef264" font-family="Consolas, monospace" font-size="11">getcontext().prec = 28</text>
+      <text x="20" y="192" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">• Eliminates float64 1e-6 step drift</text>
+      <text x="20" y="214" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">• Broadcasts 1,000–32,000+ X values</text>
+      <text x="20" y="236" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">• Precomputes buy/sell/SL/T1..T5</text>
+      <text x="144" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10.5">gen_x_values() · _build_level_arrays()</text>
+    </g>
+  </g>
+
+  <!-- Stage 2: Stacked 3D Contiguous SoA Slabs -->
+  <g transform="translate(392, 102)">
+    <rect x="0" y="0" width="390" height="292" rx="14" fill="#0c1528" stroke="#38bdf8" stroke-opacity="0.75" />
+    <text x="195" y="28" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">Contiguous SoA Buffer (~11 MB / 38 Syms)</text>
+
+    <!-- Top Slab: Level Arrays -->
+    <g transform="translate(195, 92)">
+      <g class="vs-a">
+        <polygon points="0,-24 128,12 0,48 -128,12" fill="#38bdf8" fill-opacity="0.92" />
+        <polygon points="-128,12 0,48 0,62 -128,26" fill="#0369a1" />
+        <polygon points="128,12 0,48 0,62 128,26" fill="#075985" />
+        <text x="0" y="16" text-anchor="middle" fill="#082f49" font-family="Consolas, monospace" font-size="11" font-weight="800">LEVEL ARRAYS: 4.75 MB (float32)</text>
+      </g>
+    </g>
+    <!-- Middle Slab: Boolean Position State -->
+    <g transform="translate(195, 160)">
+      <g class="vs-b">
+        <polygon points="0,-24 128,12 0,48 -128,12" fill="#2dd4bf" fill-opacity="0.92" />
+        <polygon points="-128,12 0,48 0,62 -128,26" fill="#0f766e" />
+        <polygon points="128,12 0,48 0,62 128,26" fill="#115e59" />
+        <text x="0" y="16" text-anchor="middle" fill="#042f2e" font-family="Consolas, monospace" font-size="11" font-weight="800">STATE MASKS: 1.22 MB (bool[38×32K])</text>
+      </g>
+    </g>
+    <!-- Bottom Slab: P&L Accumulator -->
+    <g transform="translate(195, 224)">
+      <polygon points="0,-22 128,12 0,46 -128,12" fill="#a78bfa" fill-opacity="0.92" />
+      <polygon points="-128,12 0,46 0,58 -128,24" fill="#6d28d9" />
+      <polygon points="128,12 0,46 0,58 128,24" fill="#5b21b6" />
+      <text x="0" y="16" text-anchor="middle" fill="#2e1065" font-family="Consolas, monospace" font-size="11" font-weight="800">P&amp;L ACCUMULATORS: 4.75 MB (float32)</text>
+    </g>
+  </g>
+
+  <!-- Stage 3: 3-Tier Parallel Execution -->
+  <g transform="translate(842, 112)">
+    <g class="vs-a">
+      <rect x="0" y="0" width="314" height="270" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.7" />
+      <text x="157" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">Auto-Selected Execution Tier</text>
+
+      <rect x="20" y="54" width="274" height="54" rx="8" fill="#172554" stroke="#60a5fa" />
+      <text x="34" y="76" fill="#93c5fd" font-family="Consolas, monospace" font-size="12" font-weight="700">1. CuPy CUDA 12 VRAM</text>
+      <text x="34" y="96" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">All 1.216M ops/tick on NVIDIA GPU</text>
+
+      <rect x="20" y="120" width="274" height="54" rx="8" fill="#14532d" stroke="#4ade80" />
+      <text x="34" y="142" fill="#86efac" font-family="Consolas, monospace" font-size="12" font-weight="700">2. Numba @njit(parallel=True)</text>
+      <text x="34" y="162" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">Measured: 31.34M evals/s (10K vars)</text>
+
+      <rect x="20" y="186" width="274" height="54" rx="8" fill="#312e81" stroke="#a78bfa" />
+      <text x="34" y="208" fill="#ddd6fe" font-family="Consolas, monospace" font-size="12" font-weight="700">3. NumPy Broadcast Fallback</text>
+      <text x="34" y="228" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">Zero-dependency baseline guarantee</text>
+
+      <text x="157" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10.5">test_vectorsweep.py · 11/11 passing</text>
+    </g>
+  </g>
+</svg>

@@ -45,6 +45,21 @@ Evaluating thousands of `(buy_above, sell_below, stop_loss, target_1..5)` parame
   <img src="docs/assets/compute-pipeline-3d.svg" alt="VectorSweep 3D Isometric Parameter Sweep Dataflow" width="100%" />
 </p>
 
+## 3D Structure-of-Arrays (SoA) Memory &amp; Dispatch Internals
+
+<p align="center">
+  <img src="docs/assets/cuda-memory-coalescing-3d.svg" alt="VectorSweep 3D SoA Memory Coalescing and 3-Tier Parallel Execution" width="100%" />
+</p>
+
+### Skills Applied &amp; Engineering Learnings
+
+| Skill Area | Implemented Techniques &amp; Modules | Key Engineering Takeaway |
+| :--- | :--- | :--- |
+| **GPU &amp; LLVM Parallelism** | CuPy CUDA 12 (`gpu_sweep.py`), Numba `@njit(parallel=True, fastmath=True)` (`vectorsweep.py`), NumPy broadcasting | Moving from AoS object iteration to contiguous SoA arrays (`~11 MB` across 38 symbols × 32K variants) eliminates Python GIL overhead and scales smoothly across hardware tiers (`31.34M evals/s` peak on Numba). |
+| **Numerical Stability** | Python `decimal.Decimal` with `getcontext().prec = 28` (`gen_x_values`) | Accumulating `float64` step sizes such as `1e-6` drifts off the exact grid over thousands of steps; exact `Decimal` grid generation followed by final cast guarantees monotonic, reproducible boundaries. |
+| **Algorithmic Simulation** | Intraday X-multiplier entry, T1..T5 targets, stop-loss exits, peak-retreat trailing rules (`sweep_core.py`) | Encoding strategy state via vectorised boolean state masks allows simultaneous P&amp;L and trade-count tracking across tens of thousands of candidate parameters. |
+| **Software Packaging &amp; Testing** | Standalone/package dual imports + `pytest` invariance suite (`test_vectorsweep.py`, `11/11` passing) | Testing grid endpoints, flat-price invariance, target/SL asymmetry, and composite ranking verifies correctness independent of whichever compute tier runs. |
+
 ---
 
 ## Program Structure
@@ -58,7 +73,7 @@ VectorSweep/
 ├── test_vectorsweep.py   # 11 unit & invariance tests covering grid monotonicity, flat ticks, targets & ranking (113 lines)
 ├── requirements.txt      # Core numpy + optional numba / cupy-cuda12x tiers
 └── docs/
-    ├── assets/           # Animated 3D isometric SVGs (vectorsweep-3d-hero.svg, compute-pipeline-3d.svg)
+    ├── assets/           # Animated 3D isometric SVGs (vectorsweep-3d-hero.svg, compute-pipeline-3d.svg, cuda-memory-coalescing-3d.svg)
     └── screenshots/      # Measured benchmark telemetry visual (01_measured_benchmark.png)
 ```
 

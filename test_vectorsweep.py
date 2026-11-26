@@ -6,14 +6,24 @@ Author : Ridhaant Ajoy Thackur
 import numpy as np
 import pytest
 
-from src.vectorsweep import (
-    SweepConfig,
-    SweepEngine,
-    SweepResult,
-    gen_x_values,
-    _build_level_arrays,
-    _numpy_sweep,
-)
+try:
+    from src.vectorsweep import (
+        SweepConfig,
+        SweepEngine,
+        SweepResult,
+        gen_x_values,
+        _build_level_arrays,
+        _numpy_sweep,
+    )
+except ImportError:
+    from vectorsweep import (
+        SweepConfig,
+        SweepEngine,
+        SweepResult,
+        gen_x_values,
+        _build_level_arrays,
+        _numpy_sweep,
+    )
 
 
 class TestGenXValues:
