@@ -1,109 +1,84 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/vectorsweep-3d-hero.svg" alt="VectorSweep 3D Isometric GPU/Numba/NumPy Hero" width="100%" />
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2500&pause=800&color=76B900&center=true&vCenter=true&width=800&lines=VectorSweep;GPU-Accelerated+Strategy+Parameter+Optimization;2%2C352%2C000+Evaluations%2FTick+%7C+%3C1ms+CUDA;CuPy+%E2%86%92+Numba+JIT+%E2%86%92+NumPy+%E2%80%94+3-Tier+Fallback" alt="VectorSweep" />
+<h1 align="center">VectorSweep</h1>
 
-<br/>
+<p align="center">
+  <strong>Zero-loop, 3-tier hardware-accelerated quantitative strategy parameter sweep engine (CuPy CUDA 12 → Numba Parallel JIT → NumPy).</strong>
+</p>
 
-![Evaluations](https://img.shields.io/badge/Evaluations%2FTick-2%2C352%2C000-76B900?style=for-the-badge&logo=nvidia&logoColor=white)
-![Latency](https://img.shields.io/badge/GPU%20Latency-%3C1ms-00FF41?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=python,linux,git,github&theme=dark" />
-
-<br/><br/>
-
-![CuPy CUDA 12](https://img.shields.io/badge/CuPy_CUDA_12-76B900?style=flat-square&logo=nvidia&logoColor=white)
-![Numba JIT](https://img.shields.io/badge/Numba_JIT-00A3E0?style=flat-square&logo=llvm&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Decimal](https://img.shields.io/badge/Decimal_Precision-FF6B35?style=flat-square)
-
-*Sole-authored by **[Ridhaant Ajoy Thackur](https://github.com/Ridhaant)** · Extracted from [AlgoStack](https://github.com/Ridhaant/AlgoStack)*
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Peak%20Measured-31.34M%20Evals%2Fs-65a30d?style=for-the-badge&logo=nvidia&logoColor=white" alt="31.34M Evaluations/s" />
+  <img src="https://img.shields.io/badge/Pytest-11%20%2F%2011%20Passing-15803d?style=for-the-badge&logo=pytest&logoColor=white" alt="11/11 Pytest Passing" />
+  <img src="https://img.shields.io/badge/Core%20Engine-4%2C051%20LOC%20Python-0284c7?style=for-the-badge&logo=python&logoColor=white" alt="4051 LOC Python" />
+  <img src="https://img.shields.io/badge/Precision-Decimal--28%20Grids-9333ea?style=for-the-badge" alt="Decimal-28 Precision" />
+</p>
 
 ---
 
-## ⚡ What Is VectorSweep?
+## Why VectorSweep?
 
-A production-tested GPU-accelerated parameter sweep library that evaluates **thousands of strategy parameter hypotheses in a single vectorised pass** — eliminating per-variant Python loops entirely. Extracted from AlgoStack's live trading platform where it processes **2,352,000 X-multiplier evaluations per price tick in <1ms**.
+Evaluating thousands of `(buy_above, sell_below, stop_loss, target_1..5)` parameter hypotheses across intraday ticks in standard Python loops creates severe GIL and allocation bottlenecks. **VectorSweep** eliminates per-variant loops completely:
 
----
-
-## 📊 Performance
-
-| Scanner | Symbols | X-values | Evaluations/Tick | Backend | Latency | Status |
-|:---|:---|:---|---:|:---|:---|:---:|
-| S1 Narrow | 38 equity | 1,000 | 38,000 | NumPy | ~5ms | 🟢 LIVE |
-| S2 Dual | 38 equity | 16,000 | 608,000 | Numba JIT | ~40ms | 🟢 LIVE |
-| S3 Wide | 38 equity | 32,000 | **1,216,000** | **CuPy CUDA** | **<1ms** | 🟢 LIVE |
-| Commodity | 5 MCX | 49,000 | 245,000 | Auto-detect | varies | 🟢 LIVE |
-| Crypto | 5 Binance | 49,000 | 245,000 | Auto-detect | varies | 🟢 LIVE |
-| **Total** | **48** | **147,000** | **2,352,000** | | | ✅ PROD |
-
-**Session throughput:** 32,000 variants × 390 ticks = **12.48M evaluations/session** in <1ms per tick on GTX 1650.
+- **Automatic 3-Tier Compute Fallback (`vectorsweep.py`, `gpu_sweep.py`):** Probes CUDA device availability at import for **CuPy GPU VRAM** kernels, falls back transparently to LLVM-compiled **`@njit(parallel=True, fastmath=True)` Numba CPU** kernels, and falls back to **NumPy** array broadcasting when neither GPU nor LLVM is installed.
+- **28-Digit `Decimal` Grid Construction (`gen_x_values`):** Eliminates cumulative `float64` step drift when generating `1,000` to `32,000+` strategy candidate points.
+- **Memory-Engineered Level Arrays:** Allocates `buy_above[N]`, `sell_below[N]`, `sl_buy[N]`, `sl_sell[N]`, and `T1..T5[N]` once (`~11 MB` total across `38` symbols × `32,000` variants in GPU `float32` layout) and evaluates entries/exits via vectorised boolean masks.
 
 ---
 
-## 🏗️ Architecture
+## Measured Throughput & Latency Telemetry
 
-```mermaid
-graph TD
-    subgraph "📥 Input"
-        TICK["Market Price Tick"]
-        XVALS["X-Value Grid<br/>1,000 → 32,000 candidates"]
-    end
-    subgraph "⚙️ SweepEngine"
-        LEVELS["Level Arrays via NumPy Broadcasting<br/>buy_above[N], sell_below[N], t1..t5[N]<br/>Built once — O(1) per tick"]
-        EVAL["Boolean Mask Evaluation<br/>any_exit = bt1 | bsl | st1 | ssl<br/>All N variants simultaneously"]
-        SCORE["Composite Score<br/>0.5×P&L + 0.3×win_rate + 0.2×(1−drawdown)"]
-    end
-    subgraph "🖥️ 3-Tier Compute Backend"
-        GPU["CuPy CUDA 12<br/>15–30× NumPy · <1ms"]
-        JIT["Numba JIT<br/>@njit parallel · 5–10× · ~40ms"]
-        CPU["NumPy Baseline<br/>~250ms"]
-    end
-    TICK & XVALS --> LEVELS --> EVAL --> SCORE
-    SCORE -->|"auto-detect"| GPU
-    SCORE -->|"fallback"| JIT
-    SCORE -->|"fallback"| CPU
+<p align="center">
+  <a href="docs/screenshots/01_measured_benchmark.png">
+    <img src="docs/screenshots/01_measured_benchmark.png" alt="VectorSweep Measured Python 3.13 Numba JIT Benchmark" width="100%" />
+  </a>
+</p>
 
-    style GPU fill:#0d1117,stroke:#76B900,stroke-width:2px,color:#76B900
-    style JIT fill:#0d1117,stroke:#00A3E0,stroke-width:2px,color:#00A3E0
-    style CPU fill:#0d1117,stroke:#013243,stroke-width:2px,color:#e6edf3
+*Measured locally on Python 3.13.3 (`vectorsweep.SweepEngine`, active backend: `numba` JIT) across `390` session ticks (`12,480,000` variant-tick evaluations in `505.46 ms`, peaking at `31.34M evals/s` on `10,000` variants).*
+
+---
+
+## 3D SIMD Compute Pipeline
+
+<p align="center">
+  <img src="docs/assets/compute-pipeline-3d.svg" alt="VectorSweep 3D Isometric Parameter Sweep Dataflow" width="100%" />
+</p>
+
+---
+
+## Program Structure
+
+```text
+VectorSweep/
+├── vectorsweep.py        # Public SweepEngine, SweepConfig, SweepResult & 3-tier auto-detect (501 lines)
+├── sweep_core.py         # Full production intraday level/retreat/target simulation core (1,915 lines)
+├── gpu_sweep.py          # CuPy CUDA 12 / Numba parallel JIT batched multi-symbol kernels (663 lines)
+├── x.py                  # Multi-scanner 147K variant grid aggregator & composite scoring (859 lines)
+├── test_vectorsweep.py   # 11 unit & invariance tests covering grid monotonicity, flat ticks, targets & ranking (113 lines)
+├── requirements.txt      # Core numpy + optional numba / cupy-cuda12x tiers
+└── docs/
+    ├── assets/           # Animated 3D isometric SVGs (vectorsweep-3d-hero.svg, compute-pipeline-3d.svg)
+    └── screenshots/      # Measured benchmark telemetry visual (01_measured_benchmark.png)
 ```
 
 ---
 
-## 📂 Files to Upload
+## Quick Start & Testing
 
-When publishing this standalone repository, upload these exact files from the AlgoStack codebase:
-- `sweep_core.py` — The vectorised simulation core
-- `gpu_sweep.py` — CuPy/Numba auto-fallback abstraction layer
-- `x.py` — 147K variant aggregator and scoring engine
-- `requirements.txt` — (Must include `cupy-cuda12x`, `numba`, `numpy`)
-- This `README.md`
+```bash
+pip install -r requirements.txt
+pytest test_vectorsweep.py -v    # 11 / 11 passing
+```
 
----
+```python
+from vectorsweep import SweepConfig, SweepEngine
 
-## 🔗 Proven in Production
-
-Extracted from [AlgoStack](https://github.com/Ridhaant/AlgoStack) v10.7's `sweep_core.py` — battle-tested across **16 concurrent processes** on a live multi-asset trading platform processing NSE, MCX, and Binance markets simultaneously.
-
----
-
-## 📦 Related
-
-[![AlgoStack](https://img.shields.io/badge/AlgoStack-Parent%20Platform-00D4FF?style=for-the-badge)](https://github.com/Ridhaant/AlgoStack)
-[![nexus-price-bus](https://img.shields.io/badge/nexus--price--bus-Price%20Ticks-DF0000?style=for-the-badge)](https://github.com/Ridhaant/Nexus-Price-Bus)
-[![sentitrade](https://img.shields.io/badge/sentitrade-NLP%20Signals-3fb950?style=for-the-badge)](https://github.com/Ridhaant/SentiTrade)
-
----
-
-<div align="center">
-
-© 2026 Ridhaant Ajoy Thackur · MIT License
-
-</div>
+cfg = SweepConfig(
+    x_min=0.005, x_max=0.020, x_step=0.0001,
+    budget=100_000, brokerage_per_side=10.0,
+)
+results = SweepEngine(cfg).run(price_series=prices)
+best = results[0]  # ranked descending by composite score / net_pnl
+print(f"Best X={best.x_val:.5f}  Net PnL=₹{best.net_pnl:,.2f}  Trades={best.trade_count}")
+```

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" role="img" aria-label="VectorSweep 3D isometric CUDA, Numba JIT, and NumPy fallback hero">
+  <defs>
+    <radialGradient id="vsBg" cx="68%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#0f2f1f" />
+      <stop offset="55%" stop-color="#081a14" />
+      <stop offset="100%" stop-color="#04090d" />
+    </radialGradient>
+    <linearGradient id="cudaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#4d7c0f" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="numbaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="npGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#6b21a8" stop-opacity="0.88" />
+    </linearGradient>
+    <filter id="vsGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="vsClip"><rect width="1200" height="460" rx="18" /></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes f1 { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-8px);} }
+      @keyframes f2 { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-5px);} }
+      .t1 { animation: f1 4.8s ease-in-out infinite; }
+      .t2 { animation: f2 4.8s ease-in-out infinite 0.5s; }
+    </style>
+  </defs>
+  <g clip-path="url(#vsClip)">
+    <rect width="1200" height="460" fill="url(#vsBg)" />
+    <g stroke="#84cc16" stroke-opacity="0.07" stroke-width="1">
+      <path d="M0 360 L1200 360 M0 400 L1200 400 M0 440 L1200 440" />
+      <path d="M180 460 L440 330 M420 460 L580 330 M660 460 L720 330 M900 460 L880 330" />
+    </g>
+    <ellipse cx="850" cy="370" rx="220" ry="60" fill="#000000" fill-opacity="0.5" />
+
+    <g transform="translate(54, 52)">
+      <rect x="0" y="0" width="320" height="28" rx="14" fill="#142d12" stroke="#84cc16" stroke-opacity="0.48" />
+      <circle cx="16" cy="14" r="4.5" fill="#84cc16"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" /></circle>
+      <text x="30" y="18.5" fill="#d9f99d" font-size="11.5" font-weight="700" letter-spacing="1.4" class="mono">HPC VECTORIZED STRATEGY SWEEPS</text>
+
+      <text x="0" y="84" fill="#ffffff" font-size="44" font-weight="800" letter-spacing="-1.2" class="sans">VectorSweep</text>
+      <text x="0" y="120" fill="#bef264" font-size="18.5" font-weight="600" class="sans">3-Tier Auto-Fallback Compute Engine: CuPy CUDA → Numba JIT → NumPy</text>
+      <text x="0" y="150" fill="#cbd5e1" font-size="13.5" class="sans">
+        <tspan x="0" dy="0">Broadcasts thousands of X-threshold parameter variants across full</tspan>
+        <tspan x="0" dy="20">intraday tick arrays in a single SIMD pass with Decimal-exact grids.</tspan>
+      </text>
+
+      <g transform="translate(0, 200)">
+        <rect x="0" y="0" width="152" height="62" rx="10" fill="#0c1c13" stroke="#84cc16" stroke-opacity="0.4" />
+        <text x="14" y="29" fill="#a3e635" font-size="22" font-weight="800" class="mono">31.3M/s</text>
+        <text x="14" y="48" fill="#d9f99d" font-size="11.5" class="sans">Measured Numba Peak</text>
+
+        <rect x="164" y="0" width="152" height="62" rx="10" fill="#0c1a24" stroke="#38bdf8" stroke-opacity="0.4" />
+        <text x="178" y="29" fill="#38bdf8" font-size="22" font-weight="800" class="mono">11 / 11</text>
+        <text x="178" y="48" fill="#bae6fd" font-size="11.5" class="sans">Pytest Assertions</text>
+
+        <rect x="328" y="0" width="152" height="62" rx="10" fill="#181226" stroke="#c084fc" stroke-opacity="0.4" />
+        <text x="342" y="29" fill="#d8b4fe" font-size="22" font-weight="800" class="mono">DEC-28</text>
+        <text x="342" y="48" fill="#e9d5ff" font-size="11.5" class="sans">Zero Step-Drift</text>
+      </g>
+
+      <g transform="translate(0, 290)" class="mono" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="112" height="26" rx="6" fill="#172c12" stroke="#84cc16" stroke-opacity="0.35" /><text x="12" y="17" fill="#bef264">CuPy CUDA</text>
+        <rect x="122" y="0" width="110" height="26" rx="6" fill="#0f2537" stroke="#38bdf8" stroke-opacity="0.35" /><text x="134" y="17" fill="#7dd3fc">Numba @njit</text>
+        <rect x="242" y="0" width="94" height="26" rx="6" fill="#211437" stroke="#a855f7" stroke-opacity="0.35" /><text x="254" y="17" fill="#d8b4fe">NumPy</text>
+        <rect x="346" y="0" width="134" height="26" rx="6" fill="#13222e" stroke="#64748b" stroke-opacity="0.4" /><text x="358" y="17" fill="#e2e8f0">1,915 LOC Core</text>
+      </g>
+    </g>
+
+    <!-- Connecting Vertical Isometric Compute Beams -->
+    <g stroke="#84cc16" stroke-width="2" stroke-dasharray="5 5" opacity="0.6">
+      <line x1="850" y1="125" x2="850" y2="335" />
+      <line x1="745" y1="165" x2="745" y2="295" />
+      <line x1="955" y1="165" x2="955" y2="295" />
+    </g>
+
+    <!-- Tier 3: NumPy Universal Baseline -->
+    <g transform="translate(850, 315)">
+      <polygon points="-160,0 0,80 0,102 -160,22" fill="#581c87" stroke="#c084fc" stroke-width="1.2" />
+      <polygon points="0,80 160,0 160,22 0,102" fill="#3b0764" stroke="#a855f7" stroke-width="1.2" />
+      <polygon points="0,-80 160,0 0,80 -160,0" fill="url(#npGrad)" stroke="#e9d5ff" stroke-width="1.6" />
+      <g transform="translate(-4, 10) matrix(0.866, 0.433, -0.866, 0.433, 0, 0)">
+        <text x="-76" y="-6" fill="#ffffff" font-size="14" font-weight="800" class="mono">TIER 3 · NUMPY</text>
+        <text x="-76" y="14" fill="#f3e8ff" font-size="11" class="sans">Broadcast Array Fallback</text>
+      </g>
+    </g>
+
+    <!-- Tier 2: Numba Parallel JIT -->
+    <g transform="translate(850, 224)">
+      <g class="t2">
+        <polygon points="-145,0 0,72 0,92 -145,20" fill="#0369a1" stroke="#7dd3fc" stroke-width="1.2" />
+        <polygon points="0,72 145,0 145,20 0,92" fill="#075985" stroke="#38bdf8" stroke-width="1.2" />
+        <polygon points="0,-72 145,0 0,72 -145,0" fill="url(#numbaGrad)" stroke="#bae6fd" stroke-width="1.6" />
+        <g transform="translate(-4, 8) matrix(0.866, 0.433, -0.866, 0.433, 0, 0)">
+          <text x="-76" y="-6" fill="#ffffff" font-size="14" font-weight="800" class="mono">TIER 2 · NUMBA JIT</text>
+          <text x="-76" y="14" fill="#e0f2fe" font-size="11" class="sans">prange LLVM CPU Kernels</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Tier 1: CuPy CUDA GPU -->
+    <g transform="translate(850, 134)">
+      <g class="t1">
+        <polygon points="-130,0 0,65 0,84 -130,19" fill="#4d7c0f" stroke="#d9f99d" stroke-width="1.3" />
+        <polygon points="0,65 130,0 130,19 0,84" fill="#365314" stroke="#84cc16" stroke-width="1.3" />
+        <polygon points="0,-65 130,0 0,65 -130,0" fill="url(#cudaGrad)" stroke="#ecfccb" stroke-width="1.8" />
+        <g transform="translate(-4, 8) matrix(0.866, 0.433, -0.866, 0.433, 0, 0)">
+          <text x="-72" y="-6" fill="#081404" font-size="14" font-weight="800" class="mono">TIER 1 · CUPY CUDA</text>
+          <text x="-72" y="14" fill="#1a2e05" font-size="11" font-weight="700" class="sans">VRAM Parallel Reduction</text>
+        </g>
+      </g>
+    </g>
+
+    <circle r="4.8" fill="#bef264" filter="url(#vsGlow)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M850,134 L850,335" /></circle>
+    <circle r="4.4" fill="#38bdf8" filter="url(#vsGlow)"><animateMotion dur="2.5s" repeatCount="indefinite" path="M745,295 L745,165" /></circle>
+    <circle r="4.4" fill="#c084fc" filter="url(#vsGlow)"><animateMotion dur="2.7s" repeatCount="indefinite" path="M955,165 L955,295" /></circle>
+
+    <rect x="0" y="426" width="1200" height="34" fill="#03070b" fill-opacity="0.9" />
+    <text x="54" y="447" fill="#bef264" font-size="11" class="mono">github.com/Ridhaant/VectorSweep  ·  sweep_core.py · gpu_sweep.py · vectorsweep.py · x.py</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" role="img" aria-label="VectorSweep vectorized parameter broadcast pipeline">
+  <defs>
+    <linearGradient id="vsArchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b10" /><stop offset="100%" stop-color="#091a16" />
+    </linearGradient>
+    <clipPath id="vaClip"><rect width="1200" height="440" rx="18" /></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes bobA { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+      .ba { animation: bobA 4.4s ease-in-out infinite; }
+      .bb { animation: bobA 4.4s ease-in-out infinite 0.55s; }
+    </style>
+  </defs>
+  <g clip-path="url(#vaClip)">
+    <rect width="1200" height="440" fill="url(#vsArchBg)" />
+    <text x="48" y="44" fill="#a3e635" font-size="11.5" font-weight="700" letter-spacing="1.6" class="mono">SINGLE-PASS SIMD DATAFLOW · ZERO PYTHON VARIANT LOOP</text>
+    <text x="48" y="74" fill="#ffffff" font-size="24" font-weight="800" class="sans">Vectorised Level Broadcasting, Boolean Exit Masks &amp; Composite Scoring</text>
+
+    <path d="M180 185 L440 185 L720 185 L1000 185" fill="none" stroke="#84cc16" stroke-width="2.5" stroke-dasharray="8 8" stroke-opacity="0.7" />
+
+    <g transform="translate(180, 178)">
+      <g class="ba">
+        <polygon points="-92,0 0,46 0,62 -92,16" fill="#3f6212" stroke="#bef264" /><polygon points="0,46 92,0 92,16 0,62" fill="#1a2e05" stroke="#84cc16" />
+        <polygon points="0,-46 92,0 0,46 -92,0" fill="#65a30d" stroke="#ecfccb" />
+        <g transform="matrix(0.866, 0.433, -0.866, 0.433, -3, 2)"><text x="-48" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">DECIMAL GRID</text></g>
+      </g>
+    </g>
+    <g transform="translate(56, 260)"><rect width="248" height="110" rx="10" fill="#0d1b12" stroke="#84cc16" stroke-opacity="0.45" />
+      <text x="14" y="24" fill="#a3e635" font-size="11.5" font-weight="700" class="mono">1. gen_x_values()</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• 28-digit Decimal arithmetic</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• Eliminates float64 step drift</text>
+      <text x="14" y="88" fill="#bef264" font-size="12" class="sans">• 1,000 → 32,000 X candidates</text>
+    </g>
+
+    <g transform="translate(440, 178)">
+      <g class="bb">
+        <polygon points="-92,0 0,46 0,62 -92,16" fill="#075985" stroke="#7dd3fc" /><polygon points="0,46 92,0 92,16 0,62" fill="#0c4a6e" stroke="#38bdf8" />
+        <polygon points="0,-46 92,0 0,46 -92,0" fill="#0284c7" stroke="#e0f2fe" />
+        <g transform="matrix(0.866, 0.433, -0.866, 0.433, -3, 2)"><text x="-50" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">LEVEL ARRAYS</text></g>
+      </g>
+    </g>
+    <g transform="translate(320, 260)"><rect width="248" height="110" rx="10" fill="#091926" stroke="#38bdf8" stroke-opacity="0.45" />
+      <text x="14" y="24" fill="#38bdf8" font-size="11.5" font-weight="700" class="mono">2. _build_level_arrays()</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• buy_above[N], sell_below[N]</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• T1..T5 + symmetric stop-losses</text>
+      <text x="14" y="88" fill="#7dd3fc" font-size="12" class="sans">• ~11 MB VRAM across 38 syms</text>
+    </g>
+
+    <g transform="translate(720, 178)">
+      <g class="ba">
+        <polygon points="-92,0 0,46 0,62 -92,16" fill="#9a3412" stroke="#fdba74" /><polygon points="0,46 92,0 92,16 0,62" fill="#7c2d12" stroke="#f97316" />
+        <polygon points="0,-46 92,0 0,46 -92,0" fill="#ea580c" stroke="#ffedd5" />
+        <g transform="matrix(0.866, 0.433, -0.866, 0.433, -3, 2)"><text x="-48" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">TICK KERNEL</text></g>
+      </g>
+    </g>
+    <g transform="translate(596, 260)"><rect width="248" height="110" rx="10" fill="#1e130b" stroke="#f97316" stroke-opacity="0.45" />
+      <text x="14" y="24" fill="#fb923c" font-size="11.5" font-weight="700" class="mono">3. CuPy / @njit / NumPy</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• Vectorised boolean exit masks</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• Brokerage-adjusted net P&amp;L</text>
+      <text x="14" y="88" fill="#fed7aa" font-size="12" class="sans">• 0 GIL contention via LLVM</text>
+    </g>
+
+    <g transform="translate(1000, 178)">
+      <g class="bb">
+        <polygon points="-92,0 0,46 0,62 -92,16" fill="#6b21a8" stroke="#d8b4fe" /><polygon points="0,46 92,0 92,16 0,62" fill="#3b0764" stroke="#a855f7" />
+        <polygon points="0,-46 92,0 0,46 -92,0" fill="#9333ea" stroke="#f3e8ff" />
+        <g transform="matrix(0.866, 0.433, -0.866, 0.433, -3, 2)"><text x="-46" y="4" fill="#fff" font-size="12" font-weight="800" class="mono">RANKING X*</text></g>
+      </g>
+    </g>
+    <g transform="translate(876, 260)"><rect width="268" height="110" rx="10" fill="#170f24" stroke="#a855f7" stroke-opacity="0.45" />
+      <text x="14" y="24" fill="#c084fc" font-size="11.5" font-weight="700" class="mono">4. SweepEngine &amp; x.py</text>
+      <text x="14" y="48" fill="#e2e8f0" font-size="12" class="sans">• Composite score: P&amp;L + WR + DD</text>
+      <text x="14" y="68" fill="#e2e8f0" font-size="12" class="sans">• Sorted SweepResult dataclass</text>
+      <text x="14" y="88" fill="#e9d5ff" font-size="12" class="sans">• Peak retreat state machine</text>
+    </g>
+
+    <circle r="5" fill="#bef264"><animateMotion dur="2.8s" repeatCount="indefinite" path="M180 185 L440 185 L720 185 L1000 185" /></circle>
+  </g>
+</svg>
